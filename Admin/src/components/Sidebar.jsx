@@ -10,7 +10,8 @@ import {
   X,
   CreditCard,
   MessageSquare,
-
+  Smartphone,
+  Tag,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -44,10 +45,20 @@ const Sidebar = ({ isOpen, onClose }) => {
     },
 
     {
-  label: "Services",
-  path: "/services",
-  icon: Wrench,
-},
+      label: "Services",
+      path: "/services",
+      icon: Wrench,
+    },
+    {
+      label: "Device Models",
+      path: "/devices",
+      icon: Smartphone,
+    },
+    {
+      label: "Sell Requests",
+      path: "/sell-requests",
+      icon: Tag,
+    },
     {
       label: "Products",
       path: "/products",

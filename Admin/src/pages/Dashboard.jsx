@@ -149,25 +149,32 @@ const Dashboard = () => {
 
   const statCards = [
     {
-      title: "Repair Bookings",
-      value: stats.totalBookings ?? 0,
-      subtitle: `${stats.inProgressBookings ?? 0} currently in progress`,
-      icon: Wrench,
-      onClick: () => navigate("/repairs"),
-    },
-    {
-      title: "Products",
-      value: stats.totalProducts ?? 0,
-      subtitle: "Products listed",
-      icon: Package,
-      onClick: () => navigate("/products"),
-    },
-    {
-      title: "Pending Bookings",
+      title: "New Bookings",
       value: stats.pendingBookings ?? 0,
       subtitle: `${stats.confirmedBookings ?? 0} confirmed`,
       icon: ClipboardList,
       onClick: () => navigate("/repairs"),
+    },
+    {
+      title: "Repairs In Progress",
+      value: stats.inProgressBookings ?? 0,
+      subtitle: `${stats.totalBookings ?? 0} total bookings`,
+      icon: Wrench,
+      onClick: () => navigate("/repairs"),
+    },
+    {
+      title: "Ready to Collect",
+      value: stats.readyBookings ?? 0,
+      subtitle: `${stats.completedBookings ?? 0} completed`,
+      icon: Clock3,
+      onClick: () => navigate("/repairs"),
+    },
+    {
+      title: "Products & Sell Requests",
+      value: stats.totalProducts ?? 0,
+      subtitle: `${stats.sellRequestsCount ?? 0} sell requests`,
+      icon: Package,
+      onClick: () => navigate("/products"),
     },
   ];
 
@@ -304,10 +311,10 @@ const Dashboard = () => {
                   {recentBookings.map((booking) => (
 
                     <tr
-                      key={booking._id}
+                      key={booking.id || booking._id}
                       className="clickable-row"
                       onClick={() =>
-                        navigate(`/repairs/${booking._id}`)
+                        navigate(`/repairs/${booking.id || booking._id}`)
                       }
                     >
 

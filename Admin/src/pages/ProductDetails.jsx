@@ -171,7 +171,9 @@ const ProductDetails = () => {
 
             <button
               className="product-edit-btn"
-              onClick={() => navigate("/products")}
+              onClick={() =>
+                navigate("/products", { state: { editProductId: product.id } })
+              }
             >
               <Pencil size={17} />
               Edit Product

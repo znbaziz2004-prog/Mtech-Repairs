@@ -34,10 +34,18 @@ const RepairDetails = () => {
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
 
-  const [selectedStatus, setSelectedStatus] =
-    useState("pending");
-
+  const [selectedStatus, setSelectedStatus] = useState("pending");
   const [notes, setNotes] = useState("");
+  const [editFields, setEditFields] = useState({
+    customerName: "",
+    phone: "",
+    email: "",
+    deviceCategory: "",
+    deviceModel: "",
+    issue: "",
+    preferredDate: "",
+    estimatedPrice: "",
+  });
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -52,10 +60,23 @@ const RepairDetails = () => {
       const booking = response.data;
 
       setRepair(booking);
-      setSelectedStatus(
-        booking.status || "pending"
-      );
+      setSelectedStatus(booking.status || "pending");
       setNotes(booking.notes || "");
+      setEditFields({
+        customerName: booking.customerName || "",
+        phone: booking.phone || "",
+        email: booking.email || "",
+        deviceCategory: booking.deviceCategory || "",
+        deviceModel: booking.deviceModel || "",
+        issue: booking.issue || "",
+        preferredDate: booking.preferredDate
+          ? new Date(booking.preferredDate).toISOString().split("T")[0]
+          : "",
+        estimatedPrice:
+          booking.estimatedPrice !== null && booking.estimatedPrice !== undefined
+            ? booking.estimatedPrice
+            : "",
+      });
     } catch (err) {
       setError(
         err.message ||
@@ -84,6 +105,7 @@ const RepairDetails = () => {
     pending: "Pending",
     confirmed: "Confirmed",
     "in-progress": "In Progress",
+    ready: "Ready to Collect",
     completed: "Completed",
     cancelled: "Cancelled",
   };
@@ -166,14 +188,17 @@ const RepairDetails = () => {
       {
         status: "in-progress",
         title: "Repair In Progress",
-        description:
-          "The device repair is currently in progress.",
+        description: "The device repair is currently in progress.",
+      },
+      {
+        status: "ready",
+        title: "Ready to Collect",
+        description: "Device is repaired and ready for customer collection.",
       },
       {
         status: "completed",
         title: "Repair Completed",
-        description:
-          "The device repair has been completed.",
+        description: "The device repair has been completed.",
       },
     ];
 
@@ -181,6 +206,7 @@ const RepairDetails = () => {
       "pending",
       "confirmed",
       "in-progress",
+      "ready",
       "completed",
     ];
 
@@ -245,6 +271,15 @@ const response = await updateBooking(
   {
     status: selectedStatus,
     notes: notes.trim(),
+    customerName: editFields.customerName.trim(),
+    phone: editFields.phone.trim(),
+    email: editFields.email.trim(),
+    deviceCategory: editFields.deviceCategory.trim(),
+    deviceModel: editFields.deviceModel.trim(),
+    issue: editFields.issue.trim(),
+    preferredDate: editFields.preferredDate || null,
+    estimatedPrice:
+      editFields.estimatedPrice !== "" ? Number(editFields.estimatedPrice) : null,
   }
 );
 
@@ -795,6 +830,10 @@ const response = await updateBooking(
                   In Progress
                 </option>
 
+                <option value="ready">
+                  Ready to Collect
+                </option>
+
                 <option value="completed">
                   Completed
                 </option>
@@ -807,9 +846,108 @@ const response = await updateBooking(
             </div>
 
             <div className="repair-select-wrapper">
+              <label>Customer Name</label>
+              <input
+                type="text"
+                value={editFields.customerName}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, customerName: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Phone Number</label>
+              <input
+                type="text"
+                value={editFields.phone}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, phone: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Email</label>
+              <input
+                type="email"
+                value={editFields.email}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, email: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Device Category / Brand</label>
+              <input
+                type="text"
+                value={editFields.deviceCategory}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, deviceCategory: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Device Model</label>
+              <input
+                type="text"
+                value={editFields.deviceModel}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, deviceModel: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Repair Issue</label>
+              <input
+                type="text"
+                value={editFields.issue}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, issue: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Preferred Date</label>
+              <input
+                type="date"
+                value={editFields.preferredDate}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, preferredDate: e.target.value }))
+                }
+                disabled={updating}
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
+              <label>Estimated / Quoted Price (£)</label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={editFields.estimatedPrice}
+                onChange={(e) =>
+                  setEditFields((p) => ({ ...p, estimatedPrice: e.target.value }))
+                }
+                disabled={updating}
+                placeholder="e.g. 85"
+              />
+            </div>
+
+            <div className="repair-select-wrapper">
 
               <label>
-                Notes
+                Internal Staff Notes (Private)
               </label>
 
               <textarea

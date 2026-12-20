@@ -19,6 +19,9 @@ export default function Testimonials() {
     };
   }, []);
 
+  // Duplicate list for seamless continuous horizontal scroll
+  const loopItems = [...items, ...items];
+
   return (
     <section className="section testimonials">
       <div className="container">
@@ -28,22 +31,25 @@ export default function Testimonials() {
             <h2 className="section-title">Trusted by people who need it fixed right.</h2>
           </div>
         </Reveal>
+      </div>
 
-        <div className="testi-grid">
-          {items.map((t, i) => (
-            <Reveal delay={i * 80} key={t.name}>
-              <div className="testi-card">
+      <div className="testi-marquee">
+        <div className="testi-track">
+          {loopItems.map((t, i) => (
+            <div className="testi-card" key={`${t.name}-${i}`}>
+              <div className="testi-card__top">
                 <div className="testi-card__stars" aria-label={`${t.rating} out of 5 stars`}>
-                  {'★'.repeat(t.rating)}
-                  {'☆'.repeat(5 - t.rating)}
+                  {'★'.repeat(t.rating || 5)}
+                  {'☆'.repeat(Math.max(0, 5 - (t.rating || 5)))}
                 </div>
-                <p className="testi-card__msg">&ldquo;{t.message}&rdquo;</p>
-                <div className="testi-card__who">
-                  <span className="testi-card__name">{t.name}</span>
-                  {t.role && <span className="testi-card__role">{t.role}</span>}
-                </div>
+                <span className="testi-card__quote" aria-hidden="true">“</span>
               </div>
-            </Reveal>
+              <p className="testi-card__msg">&ldquo;{t.message}&rdquo;</p>
+              <div className="testi-card__who">
+                <span className="testi-card__name">{t.name}</span>
+                {t.role && <span className="testi-card__role">{t.role}</span>}
+              </div>
+            </div>
           ))}
         </div>
       </div>

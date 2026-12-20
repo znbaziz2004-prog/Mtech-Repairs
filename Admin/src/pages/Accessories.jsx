@@ -41,6 +41,13 @@ const emptyForm = {
   price: "",
   stock: "",
   image: "",
+  description: "",
+  compatibleModels: "",
+  whatsIncluded: "",
+  specifications: "",
+  caseStyles: "",
+  galleryImagesText: "",
+  variants: [],
 };
 
 const Accessories = () => {
@@ -110,6 +117,15 @@ setItems(response.data || []);
       price: item.price ?? "",
       stock: item.inStock ?? 0,
       image: item.image || "",
+      description: item.description || "",
+      compatibleModels: item.compatibleModels || "",
+      whatsIncluded: item.whatsIncluded || "",
+      specifications: item.specifications || "",
+      caseStyles: item.caseStyles || "",
+      galleryImagesText: Array.isArray(item.galleryImages)
+        ? item.galleryImages.join("\n")
+        : "",
+      variants: Array.isArray(item.variants) ? item.variants : [],
     });
     setError("");
     setShowModal(true);
@@ -137,6 +153,16 @@ setItems(response.data || []);
   price: Number(form.price),
   inStock: Number(form.stock) || 0,
   image: form.image,
+  description: form.description.trim(),
+  compatibleModels: form.compatibleModels.trim(),
+  whatsIncluded: form.whatsIncluded.trim(),
+  specifications: form.specifications.trim(),
+  caseStyles: form.caseStyles.trim(),
+  galleryImages: form.galleryImagesText
+    .split(/\n|,/)
+    .map((s) => s.trim())
+    .filter(Boolean),
+  variants: form.variants || [],
 };
 
     try {
@@ -510,11 +536,184 @@ setItems(response.data || []);
                 </div>
 
                 <div className="product-form-group full">
-                  <label>Image</label>
+                  <label>Compatible Models (comma-separated)</label>
+                  <input
+                    type="text"
+                    name="compatibleModels"
+                    placeholder="e.g. iPhone 13, iPhone 14, iPhone 15"
+                    value={form.compatibleModels}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Case Styles (optional, comma-separated)</label>
+                  <input
+                    type="text"
+                    name="caseStyles"
+                    placeholder="e.g. Clear, Matte, MagSafe"
+                    value={form.caseStyles}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>What&apos;s Included</label>
+                  <input
+                    type="text"
+                    name="whatsIncluded"
+                    placeholder="e.g. 1x Case, 1x Cleaning Wipe"
+                    value={form.whatsIncluded}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Description</label>
+                  <textarea
+                    name="description"
+                    rows="2"
+                    placeholder="Short product description..."
+                    value={form.description}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Specifications</label>
+                  <textarea
+                    name="specifications"
+                    rows="2"
+                    placeholder="Material, wattage, length, protection rating..."
+                    value={form.specifications}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Primary Image</label>
                   <ImageUpload
                     value={form.image}
                     onChange={(url) => setForm((prev) => ({ ...prev, image: url }))}
                   />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Extra Gallery Image URLs (one per line)</label>
+                  <textarea
+                    name="galleryImagesText"
+                    rows="2"
+                    placeholder="/uploads/photo2.jpg"
+                    value={form.galleryImagesText}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                    <label style={{ margin: 0 }}>Options / Variants (Model, Colour, Style, Price, Stock)</label>
+                    <button
+                      type="button"
+                      className="product-cancel-btn"
+                      style={{ padding: "4px 10px", fontSize: 12 }}
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          variants: [
+                            ...(prev.variants || []),
+                            {
+                              id: Date.now().toString(36),
+                              model: "",
+                              color: "",
+                              style: "",
+                              price: prev.price || 0,
+                              stock: 1,
+                              image: "",
+                            },
+                          ],
+                        }))
+                      }
+                    >
+                      + Add Option
+                    </button>
+                  </div>
+
+                  {(form.variants || []).map((v, idx) => (
+                    <div
+                      key={v.id || idx}
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                        gap: 8,
+                        padding: 10,
+                        marginBottom: 8,
+                        border: "1px solid #e5e7eb",
+                        borderRadius: 8,
+                        background: "#f9fafb",
+                      }}
+                    >
+                      <input
+                        placeholder="Phone model"
+                        value={v.model || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], model: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        placeholder="Colour"
+                        value={v.color || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], color: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        placeholder="Style"
+                        value={v.style || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], style: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        type="number"
+                        placeholder="Price (£)"
+                        value={v.price ?? ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], price: Number(e.target.value) };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        type="number"
+                        placeholder="Stock"
+                        value={v.stock ?? 0}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], stock: Number(e.target.value) };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="product-cancel-btn"
+                        style={{ padding: "4px 8px", fontSize: 12 }}
+                        onClick={() =>
+                          setForm((p) => ({
+                            ...p,
+                            variants: p.variants.filter((_, i) => i !== idx),
+                          }))
+                        }
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
 

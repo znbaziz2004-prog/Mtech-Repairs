@@ -1,4 +1,5 @@
-const API_BASE_URL = "https://api.mtechrepairs.co.uk/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://api.mtechrepairs.co.uk/api";
 
 const apiRequest = async (endpoint, options = {}) => {
   const token = localStorage.getItem("mtech_admin_token");
@@ -44,14 +45,28 @@ const apiRequest = async (endpoint, options = {}) => {
    PRODUCTS
 ========================================================= */
 
-// GET ALL PRODUCTS
+// GET ALL PRODUCTS (ADMIN - includes private IMEI, with fallback to /products if backend not yet redeployed)
 export const getProducts = async () => {
-  return apiRequest("/products");
+  try {
+    return await apiRequest("/products/admin/all");
+  } catch (err) {
+    if (String(err.message || "").toLowerCase().includes("not found")) {
+      return apiRequest("/products");
+    }
+    throw err;
+  }
 };
 
-// GET SINGLE PRODUCT
+// GET SINGLE PRODUCT (ADMIN - includes private IMEI, with fallback to /products/:id)
 export const getProductById = async (id) => {
-  return apiRequest(`/products/${id}`);
+  try {
+    return await apiRequest(`/products/admin/${id}`);
+  } catch (err) {
+    if (String(err.message || "").toLowerCase().includes("not found")) {
+      return apiRequest(`/products/${id}`);
+    }
+    throw err;
+  }
 };
 
 // CREATE PRODUCT
@@ -409,3 +424,55 @@ export const getAdminPayments = async () => {
   return apiRequest("/payments/admin");
 };
 
+
+
+/* =========================================================
+   DEVICES (MODELS & REPAIR PRICES)
+========================================================= */
+
+export const getDevices = async () => apiRequest("/devices");
+
+export const createDevice = async (deviceData) =>
+  apiRequest("/devices", {
+    method: "POST",
+    body: JSON.stringify(deviceData),
+  });
+
+export const updateDevice = async (id, deviceData) =>
+  apiRequest(`/devices/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(deviceData),
+  });
+
+export const deleteDevice = async (id) =>
+  apiRequest(`/devices/${id}`, {
+    method: "DELETE",
+  });
+
+/* =========================================================
+   SELL YOUR DEVICE REQUESTS
+========================================================= */
+
+export const getSellRequests = async () =>
+  apiRequest("/products/sell-requests");
+
+export const updateSellRequest = async (id, payload) =>
+  apiRequest(`/products/sell-requests/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+
+/* =========================================================
+   CONTACT MESSAGES
+========================================================= */
+
+export const updateContactMessage = async (id, payload) =>
+  apiRequest(`/contact/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+
+export const deleteContactMessage = async (id) =>
+  apiRequest(`/contact/${id}`, {
+    method: "DELETE",
+  });

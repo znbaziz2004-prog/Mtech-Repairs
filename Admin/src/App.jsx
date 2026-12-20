@@ -18,6 +18,8 @@ import CustomerDetails from "./pages/CustomerDetails";
 import Messages from "./pages/Messages.jsx";
 import Settings from "./pages/Settings";
 import Services from "./pages/Services";
+import Devices from "./pages/Devices";
+import SellRequests from "./pages/SellRequests";
 
 
 import "./App.css";
@@ -73,10 +75,9 @@ const App = () => {
               element={<Products />}
             />
 
-<Route
-  path="/services"
-  element={<Services />}
-/>
+            <Route path="/services" element={<Services />} />
+            <Route path="/devices" element={<Devices />} />
+            <Route path="/sell-requests" element={<SellRequests />} />
             <Route path="/products/:id" element={<ProductDetails />} />
 
             <Route path="/accessories" element={<Accessories />} />

@@ -39,6 +39,7 @@ export default function Footer() {
 
         <div className="footer__col">
           <h4>Contact</h4>
+          <p>23 High Street, Grays, RM17 6NB, UK</p>
           <p>Phone: +44 000 000 0000</p>
           <p>Email: info@mtechnrepairs.co.uk</p>
           <p>Mon–Sat, 9am–6pm</p>

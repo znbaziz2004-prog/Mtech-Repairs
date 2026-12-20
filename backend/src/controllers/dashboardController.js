@@ -42,8 +42,15 @@ const getDashboardStats = asyncHandler(async (req, res) => {
   const pendingBookings = statusCounts.pending || 0;
   const confirmedBookings = statusCounts.confirmed || 0;
   const inProgressBookings = statusCounts['in-progress'] || 0;
+  const readyBookings = statusCounts.ready || 0;
   const completedBookings = statusCounts.completed || 0;
   const cancelledBookings = statusCounts.cancelled || 0;
+
+  const [[sellReqCount]] = await pool.query(`
+    SELECT COUNT(*) AS sellRequestsCount
+    FROM products
+    WHERE listing_type = 'sell-request'
+  `);
 
   // ---------------------------------------------------------
   // TODAY'S BOOKINGS
@@ -108,8 +115,10 @@ const getDashboardStats = asyncHandler(async (req, res) => {
         pendingBookings,
         confirmedBookings,
         inProgressBookings,
+        readyBookings,
         completedBookings,
         cancelledBookings,
+        sellRequestsCount: Number(sellReqCount?.sellRequestsCount || 0),
 
         // Orders and revenue are not available yet
         totalOrders: 0,

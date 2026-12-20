@@ -7,7 +7,8 @@ const getItemType = (item) => item.itemType || 'accessory';
 
 const isSameItem = (a, b) =>
   String(a.id) === String(b.id) &&
-  getItemType(a) === getItemType(b);
+  getItemType(a) === getItemType(b) &&
+  (a.variantKey || '') === (b.variantKey || '');
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState(() => {
@@ -31,6 +32,7 @@ export function CartProvider({ children }) {
   }, [cart]);
 
   const addToCart = (item) => {
+    const qtyToAdd = Math.max(1, Number(item.quantity || 1));
     const newItem = {
       ...item,
       itemType: getItemType(item),
@@ -42,12 +44,12 @@ export function CartProvider({ children }) {
       if (existing) {
         return current.map((x) =>
           isSameItem(x, newItem)
-            ? { ...x, quantity: x.quantity + 1 }
+            ? { ...x, quantity: x.quantity + qtyToAdd }
             : x
         );
       }
 
-      return [...current, { ...newItem, quantity: 1 }];
+      return [...current, { ...newItem, quantity: qtyToAdd }];
     });
   };
 

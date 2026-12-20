@@ -1,0 +1,114 @@
+.repairs-catalogue {
+  padding-top: 36px;
+  padding-bottom: 24px;
+}
+
+.repairs-catalogue__head {
+  margin-bottom: 20px;
+}
+
+.repairs-catalogue__title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.repairs-catalogue__search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.repairs-catalogue__search input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.repairs-catalogue__search input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(244, 185, 0, 0.14);
+}
+
+.repairs-catalogue__brands {
+  margin-bottom: 20px;
+}
+
+.repairs-model-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.repairs-model-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repairs-model-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.repairs-model-card__brand {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold-dark, #b88600);
+}
+
+.repairs-model-card__name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.repairs-model-card__cat {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.repairs-model-empty {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+.repairs-model-empty p {
+  margin-bottom: 12px;
+  color: #6b7280;
+}
+
+@media (max-width: 900px) {
+  .repairs-model-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .repairs-model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

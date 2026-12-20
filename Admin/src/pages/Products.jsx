@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import ImageUpload from "../components/ImageUpload";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
   Plus,
@@ -32,14 +32,27 @@ const emptyForm = {
   condition: "New",
   category: "",
   sku: "",
+  storage: "",
+  color: "",
   price: "",
   stock: "",
+  batteryHealth: "",
+  networkStatus: "",
+  warranty: "",
+  imei: "",
+  visibleMarks: "",
+  testingResults: "",
+  knownRepairHistory: "",
+  includedItems: "",
+  galleryImagesText: "",
+  variants: [],
   description: "",
-  image: "",     
+  image: "",
 };
 
 const Products = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [products, setProducts] = useState([]);
 
@@ -81,6 +94,16 @@ const Products = () => {
   useEffect(() => {
     loadProducts();
   }, []);
+
+  useEffect(() => {
+    const editId = location.state?.editProductId;
+    if (editId && products.length > 0) {
+      const target = products.find((p) => String(p.id) === String(editId));
+      if (target) {
+        handleEditProduct(target);
+      }
+    }
+  }, [location.state, products]);
 
   // ==========================================
   // AUTO CLEAR MESSAGES
@@ -134,10 +157,24 @@ const Products = () => {
       condition: product.condition || "New",
       category: product.category || "",
       sku: product.sku || "",
+      storage: product.storage || "",
+      color: product.color || "",
       price: product.price ?? "",
       stock: product.stock ?? 0,
+      batteryHealth: product.batteryHealth || "",
+      networkStatus: product.networkStatus || "",
+      warranty: product.warranty || "",
+      imei: product.imei || "",
+      visibleMarks: product.visibleMarks || "",
+      testingResults: product.testingResults || "",
+      knownRepairHistory: product.knownRepairHistory || "",
+      includedItems: product.includedItems || "",
+      galleryImagesText: Array.isArray(product.galleryImages)
+        ? product.galleryImages.join("\n")
+        : "",
+      variants: Array.isArray(product.variants) ? product.variants : [],
       description: product.description || "",
-      image: product.image || "", 
+      image: product.image || "",
     });
 
     setError("");
@@ -197,10 +234,25 @@ const Products = () => {
       condition: form.condition,
       category: form.category.trim(),
       sku: form.sku.trim(),
+      storage: form.storage.trim(),
+      color: form.color.trim(),
       price: Number(form.price),
       stock: Number(form.stock),
+      batteryHealth: form.batteryHealth.trim(),
+      networkStatus: form.networkStatus.trim(),
+      warranty: form.warranty.trim(),
+      imei: form.imei.trim(),
+      visibleMarks: form.visibleMarks.trim(),
+      testingResults: form.testingResults.trim(),
+      knownRepairHistory: form.knownRepairHistory.trim(),
+      includedItems: form.includedItems.trim(),
+      galleryImages: form.galleryImagesText
+        .split(/\n|,/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      variants: form.variants || [],
       description: form.description.trim(),
-       image: form.image,   
+      image: form.image,
     };
 
     try {
@@ -873,13 +925,265 @@ const Products = () => {
                     onChange={handleInputChange}
                   />
                 </div>
+                <div className="product-form-group">
+                  <label>Storage</label>
+                  <input
+                    type="text"
+                    name="storage"
+                    placeholder="e.g. 128GB"
+                    value={form.storage}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Colour</label>
+                  <input
+                    type="text"
+                    name="color"
+                    placeholder="e.g. Midnight"
+                    value={form.color}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Battery Health</label>
+                  <input
+                    type="text"
+                    name="batteryHealth"
+                    placeholder="e.g. 92% or Minimum 80%"
+                    value={form.batteryHealth}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Network Status</label>
+                  <input
+                    type="text"
+                    name="networkStatus"
+                    placeholder="e.g. Unlocked"
+                    value={form.networkStatus}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Warranty</label>
+                  <input
+                    type="text"
+                    name="warranty"
+                    placeholder="e.g. 12 months"
+                    value={form.warranty}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group">
+                  <label>Full IMEI (Private — Staff Only)</label>
+                  <input
+                    type="text"
+                    name="imei"
+                    placeholder="Never shown on public website"
+                    value={form.imei}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
                 <div className="product-form-group full">
-  <label>Image</label>
+                  <label>Visible Marks</label>
+                  <input
+                    type="text"
+                    name="visibleMarks"
+                    placeholder="e.g. Light mark on bottom corner"
+                    value={form.visibleMarks}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Testing Results</label>
+                  <textarea
+                    name="testingResults"
+                    rows="2"
+                    placeholder="e.g. Face ID, cameras, speakers, charging tested and passed"
+                    value={form.testingResults}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Known Repair History</label>
+                  <textarea
+                    name="knownRepairHistory"
+                    rows="2"
+                    placeholder="e.g. New genuine battery fitted"
+                    value={form.knownRepairHistory}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <label>Included Items</label>
+                  <input
+                    type="text"
+                    name="includedItems"
+                    placeholder="e.g. Handset, USB-C cable, box"
+                    value={form.includedItems}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+  <label>Primary Image</label>
   <ImageUpload
     value={form.image}
     onChange={(url) => setForm((prev) => ({ ...prev, image: url }))}
   />
 </div>
+
+                <div className="product-form-group full">
+                  <label>Extra Gallery Image URLs (one per line)</label>
+                  <textarea
+                    name="galleryImagesText"
+                    rows="2"
+                    placeholder="/uploads/photo2.jpg"
+                    value={form.galleryImagesText}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="product-form-group full">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                    <label style={{ margin: 0 }}>Variants (separate stock, price &amp; IMEI per option)</label>
+                    <button
+                      type="button"
+                      className="product-cancel-btn"
+                      style={{ padding: "4px 10px", fontSize: 12 }}
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          variants: [
+                            ...(prev.variants || []),
+                            {
+                              id: Date.now().toString(36),
+                              storage: prev.storage || "128GB",
+                              color: prev.color || "",
+                              condition: prev.condition || "Refurbished",
+                              price: prev.price || 0,
+                              stock: 1,
+                              batteryHealth: prev.batteryHealth || "",
+                              networkStatus: prev.networkStatus || "Unlocked",
+                              warranty: prev.warranty || "",
+                              imei: "",
+                            },
+                          ],
+                        }))
+                      }
+                    >
+                      + Add Variant
+                    </button>
+                  </div>
+
+                  {(form.variants || []).map((v, idx) => (
+                    <div
+                      key={v.id || idx}
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+                        gap: 8,
+                        padding: 10,
+                        marginBottom: 8,
+                        border: "1px solid #e5e7eb",
+                        borderRadius: 8,
+                        background: "#f9fafb",
+                      }}
+                    >
+                      <input
+                        placeholder="Storage"
+                        value={v.storage || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], storage: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        placeholder="Colour"
+                        value={v.color || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], color: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <select
+                        value={v.condition || "Refurbished"}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], condition: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      >
+                        <option value="New">New</option>
+                        <option value="Used">Used</option>
+                        <option value="Refurbished">Refurbished</option>
+                      </select>
+                      <input
+                        type="number"
+                        placeholder="Price (£)"
+                        value={v.price ?? ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], price: Number(e.target.value) };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        type="number"
+                        placeholder="Stock"
+                        value={v.stock ?? 0}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], stock: Number(e.target.value) };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        placeholder="Battery %"
+                        value={v.batteryHealth || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], batteryHealth: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <input
+                        placeholder="Private IMEI"
+                        value={v.imei || ""}
+                        onChange={(e) => {
+                          const next = [...form.variants];
+                          next[idx] = { ...next[idx], imei: e.target.value };
+                          setForm((p) => ({ ...p, variants: next }));
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="product-cancel-btn"
+                        style={{ padding: "4px 8px", fontSize: 12 }}
+                        onClick={() =>
+                          setForm((p) => ({
+                            ...p,
+                            variants: p.variants.filter((_, i) => i !== idx),
+                          }))
+                        }
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                </div>
 
                 <div className="product-form-group full">
                   <label>Description</label>

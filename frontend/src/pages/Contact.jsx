@@ -92,23 +92,31 @@ export default function Contact() {
             </div>
             <div className="contact-aside__block">
               <p className="mono-tag">Phone</p>
-              <p>+44 000 000 0000</p>
+              <p>07405070441</p>
             </div>
             <div className="contact-aside__block">
               <p className="mono-tag">WhatsApp</p>
-              <p>+44 000 000 0000</p>
+              <p>07405070441</p>
             </div>
             <div className="contact-aside__block">
               <p className="mono-tag">Address</p>
-              <p>Longmeade gravesend 
-DA12 2NX</p>
+              <p>23 High Street, Grays, RM17 6NB, UK</p>
             </div>
             <div className="contact-aside__block">
               <p className="mono-tag">Hours</p>
               <p>Mon–Sat, 9am–6pm</p>
             </div>
-            <div className="contact-aside__map" aria-label="Map placeholder">
-              Map placeholder
+            <div className="contact-aside__map" aria-label="Shop location map">
+              <iframe
+                title="Mtech n repairs - 23 High Street, Grays, RM17 6NB, UK"
+                src="https://maps.google.com/maps?q=23%20High%20Street%2C%20Grays%2C%20RM17%206NB%2C%20UK&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="240"
+                style={{ border: 0, borderRadius: 10, display: 'block' }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </aside>
         </div>

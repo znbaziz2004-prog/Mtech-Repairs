@@ -92,6 +92,7 @@ console.log("FIRST BOOKING:", response.data?.[0]);
       pending: "Pending",
       confirmed: "Confirmed",
       "in-progress": "In Progress",
+      ready: "Ready to Collect",
       completed: "Completed",
       cancelled: "Cancelled",
     };
@@ -349,6 +350,10 @@ const response = await updateBooking(
             In Progress
           </option>
 
+          <option value="ready">
+            Ready to Collect
+          </option>
+
           <option value="completed">
             Completed
           </option>
@@ -538,6 +543,10 @@ const response = await updateBooking(
 
                             <option value="in-progress">
                               In Progress
+                            </option>
+
+                            <option value="ready">
+                              Ready to Collect
                             </option>
 
                             <option value="completed">
