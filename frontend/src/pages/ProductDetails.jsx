@@ -136,8 +136,8 @@ export default function ProductDetails() {
           <div className="product-details-not-found">
             <h2>Product not found</h2>
             <p>This device is no longer available.</p>
-            <button className="btn btn--gold" onClick={() => navigate('/buy-sell')}>
-              Back to Buy &amp; Sell
+            <button className="btn btn--gold" onClick={() => navigate('/buy')}>
+              Back to Buy Devices
             </button>
           </div>
         </div>
@@ -234,8 +234,8 @@ export default function ProductDetails() {
   return (
     <section className="section product-details-section">
       <div className="container">
-        <button className="product-details-back" onClick={() => navigate('/buy-sell')}>
-          ← Back to Buy &amp; Sell
+        <button className="product-details-back" onClick={() => navigate('/buy')}>
+          ← Back to Buy Devices
         </button>
 
         <div className="product-details">

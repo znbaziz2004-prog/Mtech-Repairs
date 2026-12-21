@@ -13,7 +13,7 @@ const pillars = [
     desc: 'Professional mobile repairs.',
   },
   {
-    to: '/buy-sell',
+    to: '/buy',
     icon: IconSwap,
     title: 'Buy & sell',
     tag: null,
@@ -27,7 +27,7 @@ const pillars = [
     desc: 'Chargers | Cables | Cases.',
   },
   {
-    to: '/diagnostics',
+    to: '/repairs',
     icon: IconPulse,
     title: 'Diagnostics & solutions',
     tag: null,

@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 
-import PageHeader from '../components/PageHeader.jsx';
 import CtaBand from '../components/CtaBand.jsx';
-
 import { getAccessories, getImageUrl } from '../utils/api.js';
 import { accessories as fallback } from '../data/fallback.js';
 import useDocumentMeta from '../utils/useDocumentMeta.js';
@@ -14,7 +12,7 @@ const categories = [
   { key: 'All', label: 'All' },
   { key: 'Cases', label: 'Cases' },
   { key: 'Screen Protectors', label: 'Screen protectors' },
-  { key: 'Chargers and cables', label: 'Chargers and cables' },
+  { key: 'Chargers and cables', label: 'Chargers & cables' },
   { key: 'Audio', label: 'Audio' },
   { key: 'Other', label: 'More' },
 ];
@@ -67,19 +65,32 @@ export default function Accessories() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Accessories"
-        title="Chargers, cables, cases & more."
-        subtitle="Everyday essentials to keep your devices charged, protected, and looking good."
-      />
+      <section className="acc-compact-banner">
+        <div className="container acc-compact-banner__inner">
+          <div>
+            <span className="acc-compact-banner__eyebrow">Accessories</span>
+            <h1 className="acc-compact-banner__title">Chargers, cables, cases &amp; more.</h1>
+            <p className="acc-compact-banner__sub">
+              Everyday essentials to keep your devices charged, protected, and looking good.
+            </p>
+          </div>
+          <img
+            src="/assets/logo-mark.png"
+            alt=""
+            aria-hidden="true"
+            className="acc-compact-banner__mark"
+          />
+        </div>
+      </section>
 
-      <section className="section">
+      <section className="section acc-shop-section">
         <div className="container">
           <div className="acc-toolbar">
             <div className="filter-row acc-filter-row">
               {categories.map((c) => (
                 <button
                   key={c.key}
+                  type="button"
                   className={`filter-pill ${filter === c.key ? 'is-active' : ''}`}
                   onClick={() => setFilter(c.key)}
                 >
@@ -93,7 +104,7 @@ export default function Accessories() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search accessories or device model..."
+                placeholder="Search accessories or model..."
                 aria-label="Search accessories"
               />
             </div>
@@ -101,32 +112,33 @@ export default function Accessories() {
 
           <div className="acc-grid">
             {visible.map((a) => (
-              <div className="acc-card" key={a.id || a.name}>
-                <Link to={`/accessories/${a.id}`} className="acc-card__media-link">
-                  <div className="acc-card__image">
-                    {a.image ? (
-                      <img src={getImageUrl(a.image)} alt={a.name} />
-                    ) : (
-                      <div className="acc-card__placeholder">No photo</div>
-                    )}
-                  </div>
-                </Link>
-
-                <span className="acc-card__cat">{a.category}</span>
-
-                <h3 className="acc-card__name">{a.name}</h3>
-
-                {a.compatibleModels && (
-                  <p className="acc-card__compat">Fits: {a.compatibleModels}</p>
-                )}
-
-                <div className="acc-card__footer">
-                  <span className="mono-tag">£{Number(a.price || 0).toFixed(2)}</span>
-                  <Link to={`/accessories/${a.id}`} className="btn btn--ghost acc-card__view-btn">
-                    View product
-                  </Link>
+              <Link
+                to={`/accessories/${a.id}`}
+                className="acc-card"
+                key={a.id || a.name}
+              >
+                <div className="acc-card__image">
+                  {a.image ? (
+                    <img src={getImageUrl(a.image)} alt={a.name} loading="lazy" />
+                  ) : (
+                    <div className="acc-card__placeholder">No photo</div>
+                  )}
                 </div>
-              </div>
+
+                <div className="acc-card__body">
+                  <span className="acc-card__cat">{a.category}</span>
+                  <h3 className="acc-card__name">{a.name}</h3>
+                  {a.compatibleModels && (
+                    <p className="acc-card__compat">Fits: {a.compatibleModels}</p>
+                  )}
+                  <div className="acc-card__footer">
+                    <span className="acc-card__price">
+                      £{Number(a.price || 0).toFixed(2)}
+                    </span>
+                    <span className="acc-card__view-btn">View details →</span>
+                  </div>
+                </div>
+              </Link>
             ))}
 
             {visible.length === 0 && (

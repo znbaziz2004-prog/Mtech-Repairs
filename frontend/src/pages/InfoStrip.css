@@ -1,36 +1,91 @@
 .info-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
 .info-strip__item {
-  padding: 24px;
-  background: var(--ink-panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    155deg,
+    rgba(244, 185, 0, 0.1) 0%,
+    #26282e 45%,
+    #18191e 100%
+  );
+  border: 1px solid rgba(244, 185, 0, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
+}
+
+.info-strip__item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 185, 0, 0.65);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24), 0 0 16px rgba(244, 185, 0, 0.14);
+}
+
+.info-strip__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+
+.info-strip__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info-strip__item:hover .info-strip__media img {
+  transform: scale(1.06);
+}
+
+.info-strip__icon-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(11, 11, 12, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 185, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .info-strip__icon {
-  width: 32px;
-  height: 32px;
+  width: 20px;
+  height: 20px;
   color: var(--gold);
-  margin-bottom: 14px;
+}
+
+.info-strip__body {
+  padding: 18px 20px 20px;
 }
 
 .info-strip__item h3 {
   font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
 }
 
 .info-strip__item p {
-  font-size: 13.5px;
-  color: rgba(20, 18, 13, 0.62);
-  line-height: 1.55;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 820px) {
   .info-strip {
     grid-template-columns: 1fr;
   }

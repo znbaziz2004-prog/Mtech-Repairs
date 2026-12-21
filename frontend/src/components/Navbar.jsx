@@ -5,9 +5,9 @@ import './Navbar.css';
 
 const links = [
   { to: '/repairs', label: 'Repairs' },
-  { to: '/buy-sell', label: 'Buy & Sell' },
+  { to: '/buy', label: 'Buy' },
+  { to: '/sell', label: 'Sell' },
   { to: '/accessories', label: 'Accessories' },
-  { to: '/diagnostics', label: 'Diagnostics' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ];

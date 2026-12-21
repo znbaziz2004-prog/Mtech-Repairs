@@ -2,6 +2,7 @@ import Hero from '../components/Hero.jsx';
 import Marquee from '../components/Marquee.jsx';
 import Pillars from '../components/Pillars.jsx';
 import WhatWeDo from '../components/WhatWeDo.jsx';
+import WorkshopShowcase from '../components/WorkshopShowcase.jsx';
 import DeviceSelector from '../components/DeviceSelector.jsx';
 import BoardLevel from '../components/BoardLevel.jsx';
 import WhyChooseUs from '../components/WhyChooseUs.jsx';
@@ -24,6 +25,7 @@ export default function Home() {
       <Marquee />
       <Pillars />
       <WhatWeDo />
+      <WorkshopShowcase />
       <DeviceSelector />
       <BoardLevel />
       <WhyChooseUs />

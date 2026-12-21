@@ -24,7 +24,7 @@ const items = [
     title: 'Buy & sell mobiles',
     points: ['New devices', 'Used devices', 'Refurbished devices', 'Device upgrades', 'Trade-in options'],
     cta: 'View devices',
-    to: '/buy-sell',
+    to: '/buy',
   },
   {
     icon: IconCharger,
@@ -44,7 +44,7 @@ const items = [
       'Board-level solutions',
     ],
     cta: 'Explore diagnostics',
-    to: '/diagnostics',
+    to: '/repairs',
   },
 ];
 

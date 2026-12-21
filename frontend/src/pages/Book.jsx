@@ -430,6 +430,18 @@ export default function Book() {
                 </div>
 
                 {error && <p className="form-note form-note--err" style={{ marginTop: 12 }}>{error}</p>}
+
+                <div className="book-urgent-box">
+                  <div>
+                    <strong>Need an urgent fix?</strong>
+                    <p>
+                      Come straight to our shop at <strong>23 High Street, Grays, RM17 6NB</strong> or message us now.
+                    </p>
+                  </div>
+                  <Link to="/contact" className="btn btn--gold book-urgent-btn">
+                    Contact us →
+                  </Link>
+                </div>
               </div>
             </div>
 

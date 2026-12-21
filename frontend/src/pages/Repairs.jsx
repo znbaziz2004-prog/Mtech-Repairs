@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import PageHeader from '../components/PageHeader.jsx';
+import { Link, useNavigate } from 'react-router-dom';
 import RepairTypeGrid from '../components/RepairTypeGrid.jsx';
 import BoardLevel from '../components/BoardLevel.jsx';
 import CtaBand from '../components/CtaBand.jsx';
@@ -12,9 +11,24 @@ import './InfoStrip.css';
 import './Repairs.css';
 
 const capabilities = [
-  { icon: IconGear, title: 'Board-Level Repair', desc: 'Component-level diagnosis and replacement on the logic board — Level 3.' },
-  { icon: IconChip, title: 'Microsoldering & IC Work', desc: 'Precision chip-level soldering for CPU, NAND, and power management faults — Level 4.' },
-  { icon: IconShield, title: 'Warranty Included', desc: 'Every repair is backed by a warranty on parts and workmanship.' },
+  {
+    icon: IconGear,
+    image: '/assets/workshop-repair.jpg',
+    title: 'Board-Level Repair',
+    desc: 'Component-level diagnosis and replacement on the logic board — Level 3.',
+  },
+  {
+    icon: IconChip,
+    image: '/assets/microsoldering-lab.jpg',
+    title: 'Microsoldering & IC Work',
+    desc: 'Precision chip-level soldering for CPU, NAND, and power management faults — Level 4.',
+  },
+  {
+    icon: IconShield,
+    image: '/assets/devices-showcase.jpg',
+    title: 'Warranty Included',
+    desc: 'Every repair is backed by a warranty on parts and workmanship.',
+  },
 ];
 
 export default function Repairs() {
@@ -27,6 +41,7 @@ export default function Repairs() {
   const [liveDevices, setLiveDevices] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('All');
+  const [showAllModels, setShowAllModels] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -62,6 +77,10 @@ export default function Repairs() {
     });
   }, [allModels, selectedBrand, searchQuery]);
 
+  const isFiltering = selectedBrand !== 'All' || searchQuery.trim().length > 0;
+  const visibleModels =
+    isFiltering || showAllModels ? filteredModels.slice(0, 28) : filteredModels.slice(0, 12);
+
   const handleSelectModel = (model) => {
     navigate('/book', {
       state: {
@@ -74,13 +93,25 @@ export default function Repairs() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Professional mobile repairs · Level 3 & Level 4"
-        title="Expert repairs. Every device."
-        subtitle="Find your device model below or browse our repair services to book an instant estimate."
-      />
+      {/* Compact dark-gold banner */}
+      <section className="repairs-compact-banner">
+        <div className="container repairs-compact-banner__inner">
+          <div>
+            <span className="repairs-compact-banner__eyebrow">
+              Professional mobile repairs · Level 3 &amp; Level 4
+            </span>
+            <h1 className="repairs-compact-banner__title">Expert repairs. Every device.</h1>
+            <p className="repairs-compact-banner__sub">
+              Pick your model below or book directly for an inspection and quote.
+            </p>
+          </div>
+          <Link to="/book" className="btn btn--gold repairs-compact-banner__cta">
+            Book a repair →
+          </Link>
+        </div>
+      </section>
 
-      {/* 1. Prominent Repair Catalogue near the top */}
+      {/* 1. Prominent Repair Catalogue right at the top */}
       <section className="section repairs-catalogue">
         <div className="container">
           <div className="repairs-catalogue__head">
@@ -121,7 +152,10 @@ export default function Repairs() {
                 key={b}
                 type="button"
                 className={`filter-pill ${selectedBrand === b ? 'is-active' : ''}`}
-                onClick={() => setSelectedBrand(b)}
+                onClick={() => {
+                  setSelectedBrand(b);
+                  setShowAllModels(false);
+                }}
               >
                 {b}
               </button>
@@ -129,7 +163,7 @@ export default function Repairs() {
           </div>
 
           <div className="repairs-model-grid">
-            {filteredModels.slice(0, 24).map((m) => (
+            {visibleModels.map((m) => (
               <button
                 type="button"
                 key={`${m.brand}-${m.name}-${m.category}`}
@@ -154,6 +188,20 @@ export default function Repairs() {
               </div>
             )}
           </div>
+
+          {!isFiltering && filteredModels.length > 12 && (
+            <div className="repairs-toggle-wrap">
+              <button
+                type="button"
+                className="btn btn--ghost"
+                onClick={() => setShowAllModels((s) => !s)}
+              >
+                {showAllModels
+                  ? 'Show fewer models'
+                  : `Show more models (${Math.min(filteredModels.length, 28)})`}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -166,9 +214,16 @@ export default function Repairs() {
             const Icon = c.icon;
             return (
               <div className="info-strip__item" key={c.title}>
-                <Icon className="info-strip__icon" />
-                <h3>{c.title}</h3>
-                <p>{c.desc}</p>
+                <div className="info-strip__media">
+                  <img src={c.image} alt={c.title} loading="lazy" />
+                  <span className="info-strip__icon-badge">
+                    <Icon className="info-strip__icon" />
+                  </span>
+                </div>
+                <div className="info-strip__body">
+                  <h3>{c.title}</h3>
+                  <p>{c.desc}</p>
+                </div>
               </div>
             );
           })}

@@ -16,6 +16,7 @@
 }
 
 .book-top-bar__title {
+  color: #ffffff;
   font-size: clamp(22px, 2.8vw, 30px);
   font-weight: 800;
   margin-bottom: 4px;
@@ -232,4 +233,37 @@
   .book-summary-col {
     position: static;
   }
+}
+
+
+.book-urgent-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(244, 185, 0, 0.12);
+  border: 1px solid rgba(244, 185, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.book-urgent-box strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.book-urgent-box p {
+  font-size: 13px;
+  color: rgba(20, 18, 13, 0.78);
+  margin: 0;
+}
+
+.book-urgent-btn {
+  padding: 9px 16px;
+  font-size: 13px;
+  white-space: nowrap;
 }

@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 
 import Navbar from './components/Navbar.jsx';
@@ -9,9 +9,9 @@ import initInteractions from './utils/interactions.js';
 
 import Home from './pages/Home.jsx';
 import Repairs from './pages/Repairs.jsx';
-import BuySell from './pages/BuySell.jsx';
+import Buy from './pages/Buy.jsx';
+import Sell from './pages/Sell.jsx';
 import Accessories from './pages/Accessories.jsx';
-import Diagnostics from './pages/Diagnostics.jsx';
 import Book from './pages/Book.jsx';
 import About from './pages/About.jsx';
 import Contact from './pages/Contact.jsx';
@@ -68,9 +68,11 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/repairs" element={<Repairs />} />
-            <Route path="/buy-sell" element={<BuySell />} />
+            <Route path="/buy" element={<Buy />} />
+            <Route path="/sell" element={<Sell />} />
+            <Route path="/buy-sell" element={<Navigate to="/buy" replace />} />
             <Route path="/accessories" element={<Accessories />} />
-            <Route path="/diagnostics" element={<Diagnostics />} />
+            <Route path="/diagnostics" element={<Navigate to="/repairs" replace />} />
             <Route path="/book" element={<Book />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
@@ -79,6 +81,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/accessories/:id" element={<AccessoryDetails />} />
+            <Route path="/buy/:id" element={<ProductDetails />} />
             <Route path="/buy-sell/:id" element={<ProductDetails />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />

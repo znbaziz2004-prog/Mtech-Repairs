@@ -26,23 +26,26 @@ export default function Footer() {
         <div className="footer__col">
           <h4>Services</h4>
           <Link to="/repairs">Repairs</Link>
-          <Link to="/diagnostics">Diagnostics</Link>
           <Link to="/repairs">Board-level repairs</Link>
           <Link to="/repairs">Microsoldering</Link>
+          <Link to="/book">Book a Repair</Link>
         </div>
 
         <div className="footer__col">
           <h4>Shop</h4>
-          <Link to="/buy-sell">Buy &amp; Sell</Link>
+          <Link to="/buy">Buy Devices</Link>
+          <Link to="/sell">Sell Your Device</Link>
           <Link to="/accessories">Accessories</Link>
         </div>
 
         <div className="footer__col">
           <h4>Contact</h4>
           <p>23 High Street, Grays, RM17 6NB, UK</p>
-          <p>Phone: +44 000 000 0000</p>
-          <p>Email: info@mtechnrepairs.co.uk</p>
-          <p>Mon–Sat, 9am–6pm</p>
+          <p>Phone: 07405070441</p>
+          <p>Email: mtechandrepair@gmail.com</p>
+          <p>Timings:</p>
+          <p>Mon–Sat: 9am to 9pm</p>
+          <p>Sun: 10am to 5pm</p>
         </div>
       </div>
 
