@@ -15,8 +15,9 @@ import useDocumentMeta from '../utils/useDocumentMeta.js';
 
 export default function Home() {
   useDocumentMeta(
-    'Mtech n repairs | Professional Mobile Repairs & Technology Solutions',
-    'Professional mobile repairs, diagnostics, board-level repairs, microsoldering, mobile sales and accessories from Mtech n repairs.'
+    'Mtech & Repairs | Mobile Phone Repairs, Buy & Sell, Accessories in Grays',
+    'Professional mobile phone repairs, board-level microsoldering, refurbished devices, trade-ins, and accessories at 23 High Street, Grays, RM17 6NB.',
+    'mobile phone repair Grays, iPhone repair RM17, Samsung repair Grays, screen replacement, battery replacement, microsoldering UK, buy refurbished phones, sell phone Grays'
   );
 
   return (

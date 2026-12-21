@@ -33,8 +33,9 @@ const capabilities = [
 
 export default function Repairs() {
   useDocumentMeta(
-    'Repairs | Mtech n repairs',
-    'Screen, battery, charging port, board-level, microsoldering and IC repairs from Mtech n repairs — Level 3 & Level 4 specialists.'
+    'Repairs | Mtech & Repairs Grays',
+    'Screen replacement, battery replacement, charging port repair, board-level microsoldering and IC repairs in Grays, RM17 6NB.',
+    'phone repair Grays, iPhone screen replacement RM17, Samsung battery replacement, charging port repair, microsoldering, board level repair, water damage phone repair'
   );
 
   const navigate = useNavigate();

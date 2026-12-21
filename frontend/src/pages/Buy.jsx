@@ -9,8 +9,9 @@ const conditions = ['All', 'New', 'Used', 'Refurbished'];
 
 export default function Buy() {
   useDocumentMeta(
-    'Buy Devices | Mtech n repairs',
-    'Browse new, used, and refurbished mobile devices tested and backed by warranty at Mtech n repairs.'
+    'Buy Refurbished & New Phones | Mtech & Repairs Grays',
+    'Shop tested new, used, and refurbished iPhones and Samsung phones with warranty at Mtech & Repairs, Grays RM17 6NB.',
+    'buy refurbished iPhone Grays, used phones for sale RM17, unlocked smartphones UK, refurbished Samsung Galaxy Grays'
   );
 
   const [products, setProducts] = useState(fallbackProducts);

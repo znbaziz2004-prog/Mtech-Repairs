@@ -46,8 +46,9 @@ const INITIAL_SELL_FORM = {
 
 export default function Sell() {
   useDocumentMeta(
-    'Sell Your Device | Mtech n repairs',
-    'Get a fast, fair quote for your phone, tablet, or laptop at Mtech n repairs.'
+    'Sell Your Phone or Device | Mtech & Repairs Grays',
+    'Get a fast, fair quote for your new, used, or broken phone at Mtech & Repairs, 23 High Street, Grays, RM17 6NB.',
+    'sell my phone Grays, sell broken iPhone RM17, trade in mobile phone UK, cash for phones Grays'
   );
 
   const [liveDevices, setLiveDevices] = useState([]);

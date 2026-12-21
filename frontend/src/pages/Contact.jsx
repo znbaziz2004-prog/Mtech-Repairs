@@ -7,8 +7,9 @@ import './Contact.css';
 
 export default function Contact() {
   useDocumentMeta(
-    'Contact | Mtech & repairs',
-    'Get in touch with Mtech & repairs for questions about repairs, diagnostics, or buying and selling devices.'
+    'Contact Us | Mtech & Repairs — 23 High Street, Grays RM17 6NB',
+    'Visit Mtech & Repairs at 23 High Street, Grays, RM17 6NB or call 07405070441. Open Mon–Sat 9am–9pm, Sun 10am–5pm.',
+    'Mtech and Repairs contact, phone repair shop Grays address, RM17 6NB phone shop, 07405070441'
   );
 
   const location = useLocation();

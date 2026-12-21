@@ -3,29 +3,33 @@ import { useLocation } from 'react-router-dom';
 
 const SITE = 'https://www.mtechrepairs.co.uk';
 
-// Sets <title>, meta description and canonical URL per page.
-// Restores previous values on unmount so navigation doesn't leave stale tags.
-export default function useDocumentMeta(title, description) {
+function upsertMeta(selector, attrName, attrValue, content) {
+  let tag = document.querySelector(selector);
+  let created = false;
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+    created = true;
+  }
+  const prev = tag.getAttribute('content');
+  if (content) tag.setAttribute('content', content);
+  return { tag, created, prev };
+}
+
+// Sets <title>, meta description, meta keywords, Open Graph tags, and canonical URL per page.
+export default function useDocumentMeta(title, description, keywords) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Title
     const prevTitle = document.title;
     if (title) document.title = title;
 
-    // Description
-    let metaTag = document.querySelector('meta[name="description"]');
-    let metaCreated = false;
-    if (!metaTag) {
-      metaTag = document.createElement('meta');
-      metaTag.setAttribute('name', 'description');
-      document.head.appendChild(metaTag);
-      metaCreated = true;
-    }
-    const prevDescription = metaTag.getAttribute('content');
-    if (description) metaTag.setAttribute('content', description);
+    const descState = upsertMeta('meta[name="description"]', 'name', 'description', description);
+    const keyState = upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
+    const ogTitleState = upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    const ogDescState = upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
 
-    // Canonical
     const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
     let linkTag = document.querySelector('link[rel="canonical"]');
     let linkCreated = false;
@@ -41,11 +45,10 @@ export default function useDocumentMeta(title, description) {
     return () => {
       document.title = prevTitle;
 
-      if (metaCreated) {
-        metaTag.remove();
-      } else if (prevDescription !== null) {
-        metaTag.setAttribute('content', prevDescription);
-      }
+      [descState, keyState, ogTitleState, ogDescState].forEach(({ tag, created, prev }) => {
+        if (created) tag.remove();
+        else if (prev !== null) tag.setAttribute('content', prev);
+      });
 
       if (linkCreated) {
         linkTag.remove();
@@ -53,5 +56,5 @@ export default function useDocumentMeta(title, description) {
         linkTag.setAttribute('href', prevCanonical);
       }
     };
-  }, [title, description, pathname]);
+  }, [title, description, keywords, pathname]);
 }

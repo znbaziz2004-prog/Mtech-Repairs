@@ -10,8 +10,9 @@ import './Book.css';
 
 export default function Book() {
   useDocumentMeta(
-    'Book a Repair | Mtech n repairs',
-    'Book your device repair quickly — select your device, repair type, and your contact details.'
+    'Book a Repair | Mtech & Repairs Grays',
+    'Book your mobile phone, tablet, or laptop repair online at Mtech & Repairs, 23 High Street, Grays, RM17 6NB.',
+    'book phone repair Grays, mobile repair booking RM17, iPhone repair appointment, same day screen repair Grays'
   );
 
   const location = useLocation();

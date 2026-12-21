@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 import "./Login.css";
 
-const API_BASE_URL = "https://api.mtechrepairs.co.uk/api";
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://api.mtechrepairs.co.uk/api";
 
 const Login = () => {
   const navigate = useNavigate();

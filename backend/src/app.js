@@ -44,6 +44,7 @@ const allowedOrigins = [
   'https://mtechrepairs.co.uk',
   'https://www.mtechrepairs.co.uk',
   'https://admin.mtechrepairs.co.uk',
+  'https://www.admin.mtechrepairs.co.uk',
 ];
 
 const corsOptions = {

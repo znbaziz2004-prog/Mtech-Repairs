@@ -19,8 +19,9 @@ const categories = [
 
 export default function Accessories() {
   useDocumentMeta(
-    'Accessories | Mtech n repairs',
-    'Chargers, cables, cases, screen protectors, and more — accessories from Mtech n repairs.'
+    'Phone Accessories, Cases & Chargers | Mtech & Repairs Grays',
+    'Shop phone cases, tempered glass screen protectors, USB-C fast chargers, cables, and audio accessories at Mtech & Repairs, Grays.',
+    'phone cases Grays, screen protectors RM17, USB-C fast charger, MagSafe charger, wireless earbuds, mobile accessories UK'
   );
 
   const [items, setItems] = useState(fallback);
